@@ -1,7 +1,6 @@
 package cliente;
 
 import cuenta.Cuenta;
-
 public class Cliente {
 
     private Cuenta cuenta = new Cuenta();

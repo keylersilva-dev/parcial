@@ -1,32 +1,26 @@
 package operacion;
 
 import comprobante.Comprobante;
+import cuenta.Cuenta;
 
-import java.time.LocalDateTime;
 
 public class Operacion {
 
     private String tipoOperacion;
     private double monto;
-    private LocalDateTime fechaHoraOperacion;
 
     public Operacion(String tipoOperacion,double monto){
-
         this.tipoOperacion = tipoOperacion;
         this.monto = monto;
-        this.fechaHoraOperacion = LocalDateTime.now();
     }
 
-    public void generarComprobante(double saldo,String sucursal){
+    public void ejecutar(Cuenta cuenta){
+        if(tipoOperacion.equals("Retiro")){
+            cuenta.retirar(monto);
+        }
+    }
 
-        Comprobante c = new Comprobante(
-                tipoOperacion,
-                monto,
-                fechaHoraOperacion,
-                sucursal,
-                saldo
-        );
-
-        c.imprimir();
+    public Comprobante generarComprobante(String sucursal){
+        return new Comprobante(tipoOperacion,monto,sucursal);
     }
 }

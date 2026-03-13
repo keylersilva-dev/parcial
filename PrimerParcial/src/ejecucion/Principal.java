@@ -3,10 +3,10 @@ package ejecucion;
 import cajero.Cajero;
 import cliente.Cliente;
 import comprobante.Comprobante;
-import cuenta.Cuenta;
+
 import operacion.Operacion;
 
-import java.util.Scanner;
+
 
 public class Principal {
 
@@ -18,9 +18,9 @@ public class Principal {
         if(cliente.validarClave("1234")){
 
             double saldo = cliente.getCuenta().consultarSaldo();
-            System.out.println("Saldo: $" + saldo);
+            System.out.println("Saldo:" + saldo);
 
-            Operacion op = new Operacion("Retiro",50000);
+            Operacion op = new Operacion("Retiro",100000);
             op.ejecutar(cliente.getCuenta());
 
             Comprobante c = op.generarComprobante("Cajero Centro");

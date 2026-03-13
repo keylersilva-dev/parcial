@@ -2,10 +2,10 @@ package cuenta;
 
 public class Cuenta {
 
-    public double saldo;
+    private double saldo = 435000;
 
-    public Cuenta(){
-        this.saldo = saldo;
+    public void depositar(double monto){
+        saldo += monto;
     }
 
     public void retirar(double monto){
